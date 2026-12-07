@@ -1,31 +1,42 @@
 const elementoProblema = document.getElementById("problem");
-const elementoButtonSim = document.getElementById("btSim");
-const elementoButtonNao = document.getElementById("btNao");
+const elementoButtonAdd = document.getElementById("btAdicao");
+const elementoButtonSubtract = document.getElementById("btSubtracao");
+const elementoButtonMultiply = document.getElementById("btMultiplicacao");
+const elementoButtonDivide = document.getElementById("btDivisao");
 const elementoButtons = document.getElementById("buttons");
 const elementoTextForm = document.getElementById("textform");
 
-let operacoes = [];
-let buttonPressed = false;
+let operacao;
+let step = 1;
 
-elementoProblema.textContent = "Incluir adição?";
-
-function showTextField(){
+function showTextField() {
     elementoButtons.hidden = true;
     elementoTextForm.hidden = false;
 }
 
-elementoButtonSim.addEventListener("click", () => {
-    buttonPressed = true;
-    elementoProblema.textContent = "";
-    operacoes.push('+');
+function handleChoice(chosen) {
+    operacao = chosen;
+    if (step === 1) {
+        if (chosen === '+') {
+            elementoProblema.textContent = "Incluir 'vai um'?";
+            step = 2;
+        }
+        if (chosen === '/') {
+            elementoProblema.textContent = "Incluir não exatas?";
+            step = 3;
+        }
+    } else if (step === 2) {
+        operacao.vaiUm = true;
+    } else if (step === 3) {
+        operacao.naoExata = true;
+    }
     showTextField();
-});
-elementoButtonNao.addEventListener("click", () => {
-    buttonPressed = true;
-    elementoProblema.textContent = "";
-    operacoes.push('-');
-    showTextField();
-});
+}
+
+elementoButtonAdd.addEventListener("click", () => handleChoice('+'));
+elementoButtonSubtract.addEventListener("click", () => handleChoice('-'));
+elementoButtonMultiply.addEventListener("click", () => handleChoice('*'));
+elementoButtonDivide.addEventListener("click", () => handleChoice('/'));
 
 let problems = [];
 
