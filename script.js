@@ -1,7 +1,10 @@
 const elementoProblema = document.getElementById("problem");
 
-function getRandomInt(min, max) {
-    min = Math.ceil(min);
-    max = Math.floor(max);
+let problems = [];
+
+function generateNumber(digits) {
+    min = Math.pow(10, digits - 1);
+    max = Math.pow(10, digits) - 1;
+    
     return Math.floor(Math.random() * (max - min + 1)) + min;
 }
