@@ -1,4 +1,15 @@
 const elementoProblema = document.getElementById("problem");
+const elementoButtonSim = document.getElementById("btSim");
+const elementoButtonNao = document.getElementById("btNao");
+
+let operacoes = [];
+
+elementoProblema.textContent = "Incluir adição?";
+
+elementoButtonSim.addEventListener("click", () => {
+    elementoProblema.textContent = "";
+    operacoes.push('+');
+});
 
 let problems = [];
 
@@ -30,7 +41,14 @@ function generateProblem(operation, digits1, digits2) {
             break;
     }
 
-    return a + " " + operation + " " + b + " = " + answer;
+    return {
+        first: a,
+        second: b,
+        operation: operation,
+        answer: answer,
+        userAnswer: null,
+        isCorrect: null
+    };
 }
 
-elementoProblema.textContent = generateProblem('-', 2, 1);
+problems.push(generateProblem('+', 1, 1));

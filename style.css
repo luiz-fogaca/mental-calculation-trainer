@@ -29,3 +29,39 @@ h1 {
     font-size: 5rem;
     color: #00000F;
 }
+
+.buttons {
+    display: flex;
+    justify-content: center;
+    margin-top: 1vh;
+}
+
+#btSim {
+    width: 5vw;
+    height: 4vh;
+    background-color: green;
+    border: 1px solid white;
+    color: white;
+    font-size: 20px;
+    cursor: pointer;
+    margin-right: 0.5vw;
+}
+
+#btSim:hover {
+    background-color: #006000;
+}
+
+#btNao {
+    width: 5vw;
+    height: 4vh;
+    background-color: red;
+    border: 1px solid white;
+    color: white;
+    font-size: 20px;
+    cursor: pointer;
+    margin-left: 0.5vw;
+}
+
+#btNao:hover {
+    background-color: #BF0000;
+}
