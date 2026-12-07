@@ -66,6 +66,20 @@ h1 {
     background-color: #007800;
 }
 
+#btParar {
+    width: 10vw;
+    background-color: red;
+    border: 1px solid white;
+    color: white;
+    font-size: 1.25rem;
+    margin-left: 0.5vw;
+    cursor: pointer;
+}
+
+#btParar:hover {
+    background-color: #DF0000;
+}
+
 #text {
     width: 15vw;
     background-color: #FFFFF0;

@@ -32,11 +32,12 @@ function showBinario() {
 
 function handleChoice(chosen) {
     if (step === 1) {
-        if (chosen === "+") {
+        operacao.operation = chosen;
+        if (chosen === '+') {
             elementoProblema.textContent = "Incluir 'vai um'?";
             showBinario();
             step = 2;
-        } else if (chosen === "/") {
+        } else if (chosen === '/') {
             elementoProblema.textContent = "Incluir não exatas?";
             showBinario();
             step = 3;
@@ -45,7 +46,6 @@ function handleChoice(chosen) {
             showTextField();
             step = 10;
         }
-        operacao.operation = chosen;
     } else if (step === 2) {
         operacao.vaiUm = chosen;
         elementoProblema.textContent = "Dígitos do primeiro número:";
@@ -70,10 +70,10 @@ function handleChoice(chosen) {
     }
 }
 
-elementoButtonAdd.addEventListener("click", () => handleChoice("+"));
-elementoButtonSubtract.addEventListener("click", () => handleChoice("-"));
-elementoButtonMultiply.addEventListener("click", () => handleChoice("*"));
-elementoButtonDivide.addEventListener("click", () => handleChoice("/"));
+elementoButtonAdd.addEventListener("click", () => handleChoice('+'));
+elementoButtonSubtract.addEventListener("click", () => handleChoice('-'));
+elementoButtonMultiply.addEventListener("click", () => handleChoice('*'));
+elementoButtonDivide.addEventListener("click", () => handleChoice('/'));
 
 elementoButtonSim.addEventListener("click", () => handleChoice(true));
 elementoButtonNao.addEventListener("click", () => handleChoice(false));
@@ -86,8 +86,6 @@ elementoTextForm.addEventListener("submit", (e) => {
         handleChoice(value);
     }
 });
-
-let problems = [];
 
 function generateNumber(digits) {
     min = Math.pow(10, digits - 1);
@@ -126,3 +124,5 @@ function generateProblem(operation, digits1, digits2) {
         isCorrect: null
     };
 }
+
+let problems = [];
