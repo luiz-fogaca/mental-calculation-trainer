@@ -30,7 +30,7 @@ h1 {
     color: #00000F;
 }
 
-.buttons {
+#buttons {
     display: flex;
     justify-content: center;
     margin-top: 1vh;
@@ -48,7 +48,7 @@ h1 {
 }
 
 #btSim:hover {
-    background-color: #006000;
+    background-color: #007800;
 }
 
 #btNao {
@@ -63,5 +63,39 @@ h1 {
 }
 
 #btNao:hover {
-    background-color: #BF0000;
+    background-color: #DF0000;
+}
+
+#btn {
+    width: 10vw;
+    background-color: green;
+    border: 1px solid white;
+    color: white;
+    font-size: 20px;
+    margin-left: 0.5vw;
+    cursor: pointer;
+}
+
+#btn:hover {
+    background-color: #007800;
+}
+
+#text {
+    width: 15vw;
+    background-color: #FFFFF0;
+    border: 1px solid #DFDFD0;
+    color: #00000F;
+    font-size: 20px;
+    margin-left: 0.5vw;
+}
+
+#textform {
+    display: flex;
+    justify-content: center;
+    margin-top: 1vh;
+    height: 4vh;
+}
+
+[hidden] {
+    display: none !important;
 }

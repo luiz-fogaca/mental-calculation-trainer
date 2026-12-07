@@ -1,14 +1,30 @@
 const elementoProblema = document.getElementById("problem");
 const elementoButtonSim = document.getElementById("btSim");
 const elementoButtonNao = document.getElementById("btNao");
+const elementoButtons = document.getElementById("buttons");
+const elementoTextForm = document.getElementById("textform");
 
 let operacoes = [];
+let buttonPressed = false;
 
 elementoProblema.textContent = "Incluir adição?";
 
+function showTextField(){
+    elementoButtons.hidden = true;
+    elementoTextForm.hidden = false;
+}
+
 elementoButtonSim.addEventListener("click", () => {
+    buttonPressed = true;
     elementoProblema.textContent = "";
     operacoes.push('+');
+    showTextField();
+});
+elementoButtonNao.addEventListener("click", () => {
+    buttonPressed = true;
+    elementoProblema.textContent = "";
+    operacoes.push('-');
+    showTextField();
 });
 
 let problems = [];
@@ -50,5 +66,3 @@ function generateProblem(operation, digits1, digits2) {
         isCorrect: null
     };
 }
-
-problems.push(generateProblem('+', 1, 1));
