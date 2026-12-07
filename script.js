@@ -10,12 +10,8 @@ function generateNumber(digits) {
 }
 
 function generateProblem(operation, digits1, digits2) {
-    while (true) {
-        const a = generateNumber(digits1);
-        const b = generateNumber(digits2);
-
-        if (!(operation === '-' && a > b) || !(operation === '/' && b != 0)) { } else { break };
-    }
+    const a = generateNumber(digits1);
+    const b = generateNumber(digits2);
 
     let answer;
 
@@ -34,7 +30,7 @@ function generateProblem(operation, digits1, digits2) {
             break;
     }
 
-    return digits1 + " " + operation + " " + digits2 + " = " + answer;
+    return a + " " + operation + " " + b + " = " + answer;
 }
 
-elementoProblema.textContent(generateProblem('-', 2, 1));
+elementoProblema.textContent = generateProblem('-', 2, 1);
